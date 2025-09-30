@@ -1,26 +1,55 @@
-@import "tailwindcss";
+/* app/globals.css - minimal, no tailwind directives required if you already have Tailwind configured.
+   If you're using Tailwind, keep Tailwind config and include @tailwind base; @tailwind components; @tailwind utilities; at top. */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* If Tailwind is set up, uncomment the next three lines:
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*/
+
+:root{
+  --brand: #0ea5a4; /* teal-500 like */
+  --muted: #6b7280;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Basic reset */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+
+/* small helpers */
+.container{max-width:1200px;margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+
+/* card look */
+.card{
+  border-radius:1rem;
+  background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.6));
+  padding:1rem;
+  box-shadow:0 6px 20px rgba(8,15,52,0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-radius:.65rem;border:1px solid rgba(0,0,0,0.04);font-weight:600;cursor:pointer;
 }
+.btn-primary{background:var(--brand);color:white;border:none}
+.btn-ghost{background:transparent;color:var(--brand);border:1px solid rgba(14,165,164,0.12)}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* responsive grid fallback */
+.grid-3{
+  display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;
 }
+@media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+/* small utilities */
+.badge{background:var(--brand);color:#062626;padding:.25rem .5rem;border-radius:.5rem;font-size:.75rem;font-weight:700}
+.price{font-weight:700;color:#0f172a}
+.subtitle{color:var(--muted);font-size:.95rem}
+.header-shadow{backdrop-filter:blur(6px);background:rgba(255,255,255,0.6);box-shadow:0 6px 18px rgba(12,20,40,0.06)}
+/* cart drawer */
+.cart-drawer{position:fixed;right:1rem;top:5rem;width:320px;max-width:calc(100% - 2rem);border-radius:0.75rem;padding:1rem;background:white;box-shadow:0 10px 40px rgba(8,15,52,0.12)}
+.empty{opacity:.7;text-align:center;padding:2rem 1rem}
+
+/* small animation */
+.fade-in{animation:fadeIn .6s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
